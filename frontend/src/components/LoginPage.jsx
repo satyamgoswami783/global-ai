@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   Mail,
   Lock,
@@ -517,7 +517,7 @@ export default function LoginPage({ onNavigate, notice }) {
               </div>
 
               {/* Submit Button */}
-              <div className="pt-1.5">
+              <div className="pt-1.5 space-y-2">
                 <button
                   type="submit"
                   disabled={isLoading || googleLoading}
@@ -534,6 +534,24 @@ export default function LoginPage({ onNavigate, notice }) {
                       <ArrowRight className="w-4 h-4 stroke-[2.5]" />
                     </>
                   )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedRole('user');
+                    setEmail('demo@health2app.com');
+                    setPassword('DemoUser@123');
+                    setErrorMessage('');
+                  }}
+                  disabled={isLoading || googleLoading}
+                  className={`w-full py-2 px-4 rounded-xl border text-xs font-bold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
+                    isDark
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                      : 'border-emerald-600/30 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Fill Demo Patient Credentials</span>
                 </button>
               </div>
 

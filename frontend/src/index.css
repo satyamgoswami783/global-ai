@@ -564,3 +564,32 @@ html.dark .hover\:bg-slate-100:hover {
 .scrollbar-thin {
   scrollbar-width: thin;
 }
+
+/* Global Accent Theme Overrides (Sea Green, Cherry Red, Maroon, Pink, Lilac) */
+:root[data-accent]:not([data-accent="seagreen"]) .bg-\[\#059669\],
+:root[data-accent]:not([data-accent="seagreen"]) .bg-\[\#2E8B57\],
+:root[data-accent]:not([data-accent="seagreen"]) .bg-\[\#08665e\] {
+  background-color: var(--theme-primary) !important;
+}
+
+:root[data-accent]:not([data-accent="seagreen"]) .hover\:bg-\[\#047857\]:hover,
+:root[data-accent]:not([data-accent="seagreen"]) .hover\:bg-\[\#247147\]:hover {
+  background-color: var(--theme-primary-hover) !important;
+}
+
+:root[data-accent]:not([data-accent="seagreen"]) .text-\[\#059669\],
+:root[data-accent]:not([data-accent="seagreen"]) .text-\[\#2E8B57\],
+:root[data-accent]:not([data-accent="seagreen"]) .text-\[\#08665e\] {
+  color: var(--theme-primary) !important;
+}
+
+:root[data-accent]:not([data-accent="seagreen"]) .bg-\[\#EBF5F0\],
+:root[data-accent]:not([data-accent="seagreen"]) .bg-\[\#F4F9F6\],
+:root[data-accent]:not([data-accent="seagreen"]) .bg-\[\#eaf6f2\] {
+  background-color: var(--theme-soft-bg) !important;
+}
+
+:root[data-accent]:not([data-accent="seagreen"]) .border-emerald-200,
+:root[data-accent]:not([data-accent="seagreen"]) .border-emerald-100 {
+  border-color: var(--theme-border) !important;
+}

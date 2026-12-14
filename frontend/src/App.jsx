@@ -336,19 +336,9 @@ function MainRouter() {
 
       {/* Main Page Layout */}
       <main>
-        {/* 1. Primary Symptom Chat & Categories */}
-        <div className="lg:min-h-[calc(100vh-4.25rem)] lg:flex lg:flex-col lg:justify-center scroll-mt-16">
-          <div className="max-w-5xl mx-auto px-4 pt-6 pb-2 text-center">
-            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Be knowledgeable about your health, in your own words.
-            </h1>
-            <p className="mt-1.5 text-base sm:text-lg font-bold text-[#059669]">
-              बनो अपनी सेहत के ज्ञानी — अपनी ज़ुबानी
-            </p>
-            <p className="mt-1 text-sm sm:text-base text-slate-600 font-medium">
-              Your health questions. Answers in your own language.
-            </p>
-          </div>
+        {/* 1. Health2App V4 Hero + Primary Symptom Chat & Categories */}
+        <Hero onOpenDisclaimer={() => setShowDisclaimer(true)} />
+        <div className="scroll-mt-16">
           <ExploreCategories onSelectCategory={handleSelectCategory} />
         </div>
 

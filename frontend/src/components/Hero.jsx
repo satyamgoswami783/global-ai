@@ -1,83 +1,177 @@
-import React from 'react';
-import { BRAND } from '../config/brand';
-import { FOUNDER_INFO } from '../config/company';
-import { useLanguage } from '../context/LanguageContext';
+import React, { useState } from 'react';
+import {
+  Search,
+  ArrowRight,
+  Stethoscope,
+  ShieldCheck,
+  BookOpen,
+  Sparkles,
+  Globe,
+} from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 
-/**
- * Hero Component - Fully Responsive Homepage Hero Banner
- * 
- * Implements native 100% viewport width banner with automatic aspect-ratio
- * scaling (1024/341 ~ 3:1). Preserves all embedded typography, badges,
- * Dr. Pratap Madhukar portrait, and clinic information card.
- * 
- * Features:
- * - Responsive CSS: width 100%, height auto, display block, object-fit contain
- * - Zero hardcoded pixel width/height, zero fixed positioning, zero distortion/cropping
- * - Dual asset resolution (Native 1024x341 + UHD 4K 3840x1280 srcset)
- * - Accessible sr-only landmarks for SEO & screen-readers (no duplicated visual overlays)
- * - Functional interactive DPDP Disclaimer action matching embedded button bounds
- * - Seamless breakpoint scaling for Mobile, Tablet, Desktop, 2K QHD, and 4K UHD
- */
+const QUICK_CHIPS = ['Hair fall', 'PCOS', 'Diabetes', 'Knee pain', 'Poor sleep', 'Weight loss'];
+
 export default function Hero({ onOpenDisclaimer }) {
-  const { t } = useLanguage();
+  const { isDark } = useTheme();
+  const [query, setQuery] = useState('');
+
+  const handleExplore = (concernText) => {
+    const text = (concernText ?? query).trim();
+    const target =
+      document.getElementById('chat-assistant') ||
+      document.getElementById('inline-category-chatboard') ||
+      document.getElementById('categories');
+
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (text) {
+      window.dispatchEvent(new CustomEvent('health2app:explore', { detail: { query: text } }));
+    }
+  };
 
   return (
     <section
       id="home"
-      className="relative w-full bg-white overflow-hidden p-0 m-0 border-b border-slate-100"
+      style={{
+        backgroundColor: isDark ? '#080D1A' : '#fafcfb',
+      }}
+      className="w-full py-4 sm:py-6 px-3 sm:px-6 transition-colors duration-300"
     >
-      {/* 1. Accessible Screen-Reader Semantic Content for SEO & Assistive Tech */}
-      <div className="sr-only">
-        <h1>
-          {BRAND.prefix} {BRAND.suffix}™ - {t('hero', 'badge', BRAND.badge)}
-        </h1>
-        <p>{t('hero', 'headline', BRAND.headline)}</p>
-        <div>
-          <h2>{FOUNDER_INFO.name}</h2>
-          <p>{FOUNDER_INFO.role}</p>
-          <p>{FOUNDER_INFO.credentials}</p>
-          <p>{FOUNDER_INFO.experience}</p>
+      <div className="max-w-7xl mx-auto space-y-4">
+        {/* Main Hero Card */}
+        <div
+          style={{
+            backgroundColor: isDark ? '#0F1C36' : 'var(--theme-soft-bg, #eaf6f2)',
+            borderColor: isDark ? '#1e293b' : 'var(--theme-border, #b5d6ce)',
+          }}
+          className="rounded-[28px] border p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center shadow-sm transition-colors duration-300"
+        >
+          {/* Left Content */}
+          <div className="lg:col-span-8 space-y-4">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#163b45] dark:text-white">
+              Your Health.<br />Our Medical Wisdom.
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#526b68] dark:text-slate-300 max-w-xl">
+              Your health questions. Simple answers. Your own language.
+            </p>
+
+            {/* Experience Pill */}
+            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-xs font-semibold text-[#163b45] dark:text-amber-200">
+              <Stethoscope className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+              <span>38 years of medical experience</span>
+              <span className="text-slate-400">|</span>
+              <span>Science</span>
+              <span className="text-slate-400">|</span>
+              <span>AI</span>
+            </div>
+
+            {/* Search Input */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleExplore();
+              }}
+              className="flex flex-col sm:flex-row gap-2.5 pt-1"
+            >
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="What is your health concern today?"
+                  aria-label="What is your health concern today?"
+                  style={{ borderColor: isDark ? '#334155' : 'var(--theme-border, #b5d6ce)' }}
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border bg-white dark:bg-[#0B132B] text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none focus:ring-2 focus:ring-emerald-500/30"
+                />
+              </div>
+              <button
+                type="submit"
+                style={{ backgroundColor: 'var(--theme-primary, #08665e)' }}
+                className="px-5 py-3 rounded-xl text-white font-bold text-sm shadow-xs hover:opacity-95 transition-opacity flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>Explore My Health Concern</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Quick Chips */}
+            <div className="flex flex-wrap gap-2">
+              {QUICK_CHIPS.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => {
+                    setQuery(chip);
+                    handleExplore(chip);
+                  }}
+                  style={{
+                    color: isDark ? '#e2e8f0' : 'var(--theme-primary, #08665e)',
+                    borderColor: isDark ? '#334155' : 'var(--theme-border, #cde2da)',
+                  }}
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-[#0B132B] border text-xs font-semibold hover:opacity-90 transition-all cursor-pointer"
+                >
+                  {chip}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Doctor Card */}
+          <div className="lg:col-span-4 flex flex-col items-center text-center p-5 rounded-2xl bg-white/85 dark:bg-[#0B132B]/80 border border-white/70 dark:border-slate-800 shadow-xs">
+            <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-white shadow-md mb-3 bg-white shrink-0">
+              <img
+                src="/assets/dr_pratap_founder_square.jpg"
+                alt="Dr. Pratap Madhukar"
+                className="w-full h-full object-cover object-top"
+                loading="eager"
+              />
+            </div>
+            <h2 className="text-base font-bold text-[#163b45] dark:text-white">
+              Dr. Pratap Madhukar
+            </h2>
+            <p className="text-xs text-[#526b68] dark:text-slate-400 mt-0.5">
+              Founder &amp; Medical Editor
+            </p>
+            <div className="mt-3 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-[11px] font-bold text-[#163b45] dark:text-amber-200">
+              38 years of medical experience
+            </div>
+            {typeof onOpenDisclaimer === 'function' && (
+              <button
+                type="button"
+                onClick={onOpenDisclaimer}
+                style={{ color: isDark ? '#34d399' : 'var(--theme-primary, #08665e)' }}
+                className="mt-3 text-[11px] font-semibold hover:underline cursor-pointer"
+              >
+                Read DPDP &amp; Clinical Disclaimer →
+              </button>
+            )}
+          </div>
         </div>
-      </div>
 
-      {/* 2. Responsive Hero Banner Container with Functional Interactive Overlays */}
-      <div className="relative w-full max-w-[3840px] mx-auto aspect-[1024/341]">
-        <img
-          src="/assets/hero_banner_clean_2x.webp"
-          srcSet="/assets/hero_banner_clean_1x.webp 1024w, /assets/hero_banner_clean_2x.webp 2048w, /assets/hero_banner_clean_4k.webp 3840w"
-          sizes="(min-width: 1920px) 100vw, (min-width: 1024px) 100vw, 100vw"
-          alt="Health2App™ - Where Human Experience Meets AI. Senior Physician Dr Pratap Madhukar."
-          className="w-full h-auto block object-contain select-none"
-          style={{
-            width: '100%',
-            height: 'auto',
-            display: 'block',
-            objectFit: 'contain',
-            aspectRatio: '1024 / 341'
-          }}
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
-        />
-
-        {/* 3. Interactive DPDP Disclaimer Action - Mapped directly onto the embedded banner pill button */}
-        <button
-          type="button"
-          onClick={() => {
-            if (typeof onOpenDisclaimer === 'function') {
-              onOpenDisclaimer();
-            }
-          }}
-          aria-label="Open Indian DPDP Act 2023 Clinical Governance Disclaimer"
-          title="Click to view DPDP Act 2023 Privacy & Clinical Governance details"
-          className="absolute z-10 rounded-full transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 hover:bg-emerald-500/10 active:scale-95"
-          style={{
-            left: '1.25%',
-            top: '86.8%',
-            width: '13.5%',
-            height: '8.5%'
-          }}
-        />
+        {/* Bottom Trust Bar */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 px-4 py-3 rounded-2xl bg-white dark:bg-[#0F1C36] border border-slate-200/80 dark:border-slate-800 shadow-2xs text-xs font-semibold text-[#163b45] dark:text-slate-200">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: 'var(--theme-primary, #08665e)' }} />
+            <span>Doctor-Curated Content</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <BookOpen className="w-4 h-4 shrink-0" style={{ color: 'var(--theme-primary, #08665e)' }} />
+            <span>Evidence-Based</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 shrink-0" style={{ color: 'var(--theme-primary, #08665e)' }} />
+            <span>AI-Assisted Search</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Globe className="w-4 h-4 shrink-0" style={{ color: 'var(--theme-primary, #08665e)' }} />
+            <span>Global &amp; Multilingual</span>
+          </div>
+        </div>
       </div>
     </section>
   );

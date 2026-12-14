@@ -1,8 +1,67 @@
-﻿import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 
 const ThemeContext = createContext();
 
+export const ACCENT_THEMES = {
+  seagreen: {
+    id: 'seagreen',
+    label: 'Sea Green',
+    description: 'Default professional healthcare theme',
+    primary: '#2E8B57',
+    hover: '#247147',
+    softBg: '#F4F9F6',
+    border: '#CDE2DA',
+  },
+  cherry: {
+    id: 'cherry',
+    label: 'Cherry Red',
+    description: 'Premium red healthcare theme',
+    primary: '#DC2626',
+    hover: '#B91C1C',
+    softBg: '#FEF2F2',
+    border: '#FECACA',
+  },
+  maroon: {
+    id: 'maroon',
+    label: 'Maroon',
+    description: 'Elegant dark red theme',
+    primary: '#800020',
+    hover: '#5E0017',
+    softBg: '#FDF2F4',
+    border: '#F5C2CC',
+  },
+  pink: {
+    id: 'pink',
+    label: 'Pink',
+    description: 'Modern pink healthcare theme',
+    primary: '#D81B60',
+    hover: '#B0144D',
+    softBg: '#FDF2F8',
+    border: '#FBCFE8',
+  },
+  lilac: {
+    id: 'lilac',
+    label: 'Lilac',
+    description: 'Soft purple healthcare theme',
+    primary: '#8B5CF6',
+    hover: '#7C3AED',
+    softBg: '#F5F3FF',
+    border: '#DDD6FE',
+  },
+};
+
 export function ThemeProvider({ children }) {
+  const [accentTheme, setAccentTheme] = useState(() => {
+    try {
+      if (typeof window !== 'undefined') {
+        const saved = localStorage.getItem('globalhealth_accent_theme');
+        if (saved && ACCENT_THEMES[saved]) return saved;
+      }
+    } catch {
+      // Fallback
+    }
+    return 'seagreen';
+  });
   // Default strictly to cohesive, premium healthcare light theme
   const [theme, setTheme] = useState(() => {
     try {
@@ -124,13 +183,28 @@ export function ThemeProvider({ children }) {
   };
 
   useEffect(() => {
+    const root = document.documentElement;
+    const active = ACCENT_THEMES[accentTheme] || ACCENT_THEMES.seagreen;
+    root.setAttribute('data-accent', active.id);
+    root.style.setProperty('--theme-primary', active.primary);
+    root.style.setProperty('--theme-primary-hover', active.hover);
+    root.style.setProperty('--theme-soft-bg', active.softBg);
+    root.style.setProperty('--theme-border', active.border);
+    try {
+      localStorage.setItem('globalhealth_accent_theme', active.id);
+    } catch {
+      // ignore
+    }
+  }, [accentTheme]);
+
+  useEffect(() => {
     return () => {
       if (animRef.current) cancelAnimationFrame(animRef.current);
     };
   }, []);
 
   return (
-    <ThemeContext.Provider value={{ theme, isDark, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, isDark, toggleTheme, accentTheme, setAccentTheme, accentThemes: ACCENT_THEMES }}>
       {children}
       {transitionState.active && (
         <InkBleedOverlay state={transitionState} />

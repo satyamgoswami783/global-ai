@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -399,27 +399,150 @@ export default function UserDashboard({ onNavigate, initialSymptom = '', initial
                 </div>
               </div>
 
-              {/* Clean Branding Greeting */}
-              <div className="text-center space-y-2 pt-1 px-1">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF5F0] border border-emerald-200 text-[#059669] text-xs font-semibold shadow-2xs">
-                  <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
-                  <span>{t('dashboard', 'ribbonBadge', 'Physician-Curated Symptom Education')}</span>
+              {/* Health2App V4 Hero Card (matches photo/Health2App_V4 design + live theme colors) */}
+              <section
+                style={{
+                  backgroundColor: isDark ? '#0F1C36' : 'var(--theme-soft-bg, #eaf6f2)',
+                  borderColor: isDark ? '#1e293b' : 'var(--theme-border, #b5d6ce)',
+                }}
+                className="rounded-3xl border p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-xs transition-colors duration-300"
+              >
+                <div className="lg:col-span-8 space-y-4">
+                  <span
+                    style={{ color: isDark ? '#34d399' : 'var(--theme-primary, #08665e)' }}
+                    className="inline-block text-[11px] font-extrabold uppercase tracking-[0.16em]"
+                  >
+                    DOCTOR-LED HEALTH EDUCATION
+                  </span>
+                  <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#163b45] dark:text-white">
+                    Your Health.<br />Our Medical Wisdom.
+                  </h1>
+                  <p className="text-sm text-[#526b68] dark:text-slate-300 max-w-xl">
+                    Your health questions. Simple answers. In your own language.
+                  </p>
+
+                  {/* Quick Explore Form */}
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!promptText.trim()) return;
+                      setExternalPrompt({ text: promptText.trim(), nonce: Date.now() });
+                    }}
+                    className="flex flex-col sm:flex-row gap-2.5 pt-1"
+                  >
+                    <input
+                      type="text"
+                      value={promptText}
+                      onChange={(e) => setPromptText(e.target.value)}
+                      placeholder="What is your health concern?"
+                      aria-label="Health question"
+                      style={{ borderColor: isDark ? '#334155' : 'var(--theme-border, #b5d6ce)' }}
+                      className="flex-1 min-w-0 px-4 py-3 rounded-xl border bg-white dark:bg-[#0B132B] text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none focus:ring-2 focus:ring-emerald-500/30"
+                    />
+                    <button
+                      type="submit"
+                      style={{ backgroundColor: 'var(--theme-primary, #08665e)' }}
+                      className="px-5 py-3 rounded-xl text-white font-bold text-sm shadow-xs hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </form>
+
+                  {/* Quick Prompt Chips */}
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {quickChips.slice(0, 4).map((chip, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => {
+                          setPromptText(chip);
+                          setExternalPrompt({ text: chip, nonce: Date.now() });
+                        }}
+                        style={{
+                          color: isDark ? '#e2e8f0' : 'var(--theme-primary, #08665e)',
+                          borderColor: isDark ? '#334155' : 'var(--theme-border, #cde2da)',
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0B132B] border text-xs font-semibold hover:opacity-90 transition-all cursor-pointer text-left"
+                      >
+                        {chip}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <h1 className="text-xl xs:text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-snug break-words">
-                  {t('dashboard', 'headline', 'Know Your Symptoms. Understand the Possibilities.')}
-                </h1>
+                {/* Right-side Physician Card */}
+                <div className="lg:col-span-4 flex flex-col items-center text-center p-5 rounded-2xl bg-white/80 dark:bg-[#0B132B]/70 border border-white/60 dark:border-slate-800 shadow-2xs">
+                  <div className="w-28 h-28 rounded-2xl overflow-hidden border-2 border-white shadow-sm mb-3 bg-white shrink-0">
+                    <img
+                      src="/assets/dr_pratap_founder_square.jpg"
+                      alt="Dr. Pratap Madhukar"
+                      className="w-full h-full object-cover object-top"
+                      loading="eager"
+                    />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#163b45] dark:text-white">
+                    Dr. Pratap Madhukar
+                  </h3>
+                  <p className="text-xs text-[#526b68] dark:text-slate-400 mt-1">
+                    38 Years of Frontline Clinical Practice
+                  </p>
+                  <span
+                    style={{
+                      backgroundColor: isDark ? 'rgba(16,185,129,0.12)' : 'var(--theme-soft-bg, #eaf6f2)',
+                      color: isDark ? '#34d399' : 'var(--theme-primary, #08665e)',
+                    }}
+                    className="mt-3 px-3 py-1 rounded-full text-[11px] font-bold"
+                  >
+                    Physician-Curated AI
+                  </span>
+                </div>
+              </section>
 
-                <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
-                  {activeCategory ? (
-                    <>
-                      {t('dashboard', 'focused', 'Focused:')} <strong className="text-[#059669] font-bold">{getCategoryName(activeCategory)}</strong>. {t('dashboard', 'subheadline', 'Describe your symptoms, ask about lab reports, or check clinical red flags for safe and reliable guidance.')}
-                    </>
-                  ) : (
-                    t('dashboard', 'subheadline', 'Describe your symptoms, ask about lab reports, or check clinical red flags for safe and reliable guidance.')
-                  )}
-                </p>
-              </div>
+              {/* Explore Your Health 8-Card Grid (matches reference design + live theme) */}
+              <section className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[#163b45] dark:text-white">
+                    Explore Your Health
+                  </h2>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {[
+                    { title: 'AI Health Search', desc: 'Ask your health questions', prompt: 'I have a general health question' },
+                    { title: 'Symptoms & Diseases', desc: 'Know what your symptoms may mean', prompt: 'Help me understand my symptoms' },
+                    { title: 'My Medicines', desc: 'Uses, precautions and side effects', prompt: 'Tell me about medicine uses and precautions' },
+                    { title: 'My Lab Tests', desc: 'Learn about your medical tests', prompt: 'Help me understand my lab test report' },
+                    { title: 'My NRI Health', desc: 'Health guidance across countries', prompt: 'I need NRI health guidance' },
+                    { title: 'My Health Schemes', desc: 'Discover healthcare benefits and support', prompt: 'Tell me about government health schemes' },
+                    { title: 'My Private Health', desc: 'Sensitive health questions with privacy', prompt: 'I have a private health question' },
+                    { title: 'My Medical Research', desc: 'Latest medical research in simple words', prompt: 'Explain recent medical research simply' },
+                  ].map((card) => (
+                    <button
+                      key={card.title}
+                      type="button"
+                      onClick={() => {
+                        setPromptText(card.prompt);
+                        setExternalPrompt({ text: card.prompt, nonce: Date.now() });
+                      }}
+                      style={{
+                        backgroundColor: isDark ? '#0F1C36' : 'var(--theme-soft-bg, #eaf6f2)',
+                        borderColor: isDark ? '#1e293b' : 'var(--theme-border, #cde2da)',
+                      }}
+                      className="text-left p-4 rounded-2xl border hover:shadow-md transition-all cursor-pointer group"
+                    >
+                      <div
+                        style={{ color: isDark ? '#34d399' : 'var(--theme-primary, #08665e)' }}
+                        className="text-xs sm:text-sm font-extrabold group-hover:underline"
+                      >
+                        {card.title}
+                      </div>
+                      <p className="text-[11px] sm:text-xs text-[#526b68] dark:text-slate-400 mt-1 leading-snug">
+                        {card.desc}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              </section>
 
               {/* Hero-Themed Interactive Clinical Chatboard */}
               {portalError && (
